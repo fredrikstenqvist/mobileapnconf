@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT B, not for customers.
+	Legacy, deprecated APN payload (com.apple.apn.managed). It writes
+	DefaultsData into the com.apple.managedCarrier domain, whose "apns" key
+	has the same name as the carrier bundle's. The idea: if that domain is
+	layered over the carrier bundle, an "MMS" dictionary with carrier.plist
+	key names (MMSC, Proxy, MaxMessageSize) might be picked up too.
+	This is a hypothesis only. iOS may ignore it or refuse the profile.
+
+	Replace every REPLACE_ value before installing.
+	Only one cellular/APN payload can be installed at a time: remove any
+	other APN profile first.
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadContent</key>
+			<array>
+				<dict>
+					<key>DefaultsDomainName</key>
+					<string>com.apple.managedCarrier</string>
+					<key>DefaultsData</key>
+					<dict>
+						<key>apns</key>
+						<array>
+							<dict>
+								<key>apn</key>
+								<string>internet</string>
+								<key>username</key>
+								<string></string>
+								<key>password</key>
+								<string></string>
+							</dict>
+						</array>
+						<key>MMS</key>
+						<dict>
+							<key>MMSC</key>
+							<string>REPLACE_MMSC_URL</string>
+							<key>Proxy</key>
+							<string>REPLACE_MMS_PROXY_HOST:PORT</string>
+							<key>MaxMessageSize</key>
+							<integer>1048576</integer>
+						</dict>
+					</dict>
+				</dict>
+			</array>
+			<key>PayloadType</key>
+			<string>com.apple.apn.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.mmstestB.apn</string>
+			<key>PayloadUUID</key>
+			<string>5C2E8F1A-7B3D-4A9E-B6C0-2D4F6A8B0C1E</string>
+			<key>PayloadDisplayName</key>
+			<string>Mobile data + MMS (test B)</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.mmstestB</string>
+	<key>PayloadUUID</key>
+	<string>E1F2A3B4-C5D6-4E7F-8091-A2B3C4D5E6F7</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test B (legacy APN + MMS keys)</string>
+	<key>PayloadOrganization</key>
+	<string>fredrikstenqvist</string>
+	<key>PayloadDescription</key>
+	<string>Experiment: legacy managedCarrier payload with undocumented MMS keys copied from carrier bundle naming.</string>
+</dict>
+</plist>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT A, not for customers.
+	Modern Cellular payload (com.apple.cellular) with UNDOCUMENTED MMS keys.
+	The MMS dictionary copies the key names of the carrier bundle's
+	carrier.plist MMS section (MMSC, Proxy, MaxMessageSize). The same keys
+	are also tried inside the APN entry. iOS may ignore all of them.
+
+	Replace every REPLACE_ value before installing.
+	Only one cellular/APN payload can be installed at a time: remove any
+	other APN profile first.
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>AttachAPN</key>
+			<dict>
+				<key>Name</key>
+				<string>internet</string>
+			</dict>
+			<key>APNs</key>
+			<array>
+				<dict>
+					<key>Name</key>
+					<string>internet</string>
+					<key>MMSC</key>
+					<string>REPLACE_MMSC_URL</string>
+					<key>MMSProxy</key>
+					<string>REPLACE_MMS_PROXY_HOST:PORT</string>
+					<key>MMSMaxMessageSize</key>
+					<integer>1048576</integer>
+				</dict>
+			</array>
+			<key>MMS</key>
+			<dict>
+				<key>MMSC</key>
+				<string>http://mms.media</string>
+				<key>Proxy</key>
+				<string>REPLACE_MMS_PROXY_HOST:PORT</string>
+				<key>MaxMessageSize</key>
+				<integer>1048576</integer>
+			</dict>
+			<key>PayloadType</key>
+			<string>com.apple.cellular</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.mmstestA.cellular</string>
+			<key>PayloadUUID</key>
+			<string>3F6E2B7A-8C41-4D2E-9A57-1B0C6D9E4F21</string>
+			<key>PayloadDisplayName</key>
+			<string>Mobile data + MMS (test A)</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.mmstestA</string>
+	<key>PayloadUUID</key>
+	<string>A7D1C3E5-2F4B-4E6A-8B9C-0D1E2F3A4B5C</string>
+	<key>PayloadDisplayName</key>
+	<string>APN test A (Cellular + MMS keys)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment: Cellular payload with undocumented MMS keys copied from carrier bundle naming.</string>
+</dict>
+</plist>
