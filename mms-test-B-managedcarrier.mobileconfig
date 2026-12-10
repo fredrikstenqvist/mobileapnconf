@@ -39,7 +39,7 @@
 						<key>MMS</key>
 						<dict>
 							<key>MMSC</key>
-							<string>REPLACE_MMSC_URL</string>
+							<string>http://mms.media</string>
 							<key>Proxy</key>
 							<string>REPLACE_MMS_PROXY_HOST:PORT</string>
 							<key>MaxMessageSize</key>
